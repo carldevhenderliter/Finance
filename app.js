@@ -1,6 +1,4 @@
-const STORAGE_KEY = "finance-calendar-transactions-v1";
-const CREDIT_CARD_STORAGE_KEY = "finance-calendar-credit-cards-v1";
-const CREDIT_REMAINDER_RULE_STORAGE_KEY = "finance-calendar-credit-remainder-rule-v1";
+const SHARED_DATA_FILE = "finance-calendar-2026-03-08-3.json";
 const CREDIT_BILLING_DAY = 13;
 
 const state = {
@@ -113,15 +111,11 @@ const elements = {
   transactionTemplate: document.getElementById("transaction-template"),
 };
 
-init();
+void init();
 
-function init() {
-  loadTransactions();
-  loadCreditCards();
-  loadCreditRemainderRule();
-  if (ensureCreditRemainderRuleCardIsValid()) {
-    saveCreditRemainderRule();
-  }
+async function init() {
+  await loadSharedDataFile();
+  ensureCreditRemainderRuleCardIsValid();
   renderWeekdays();
   renderCreditCardOptions();
   renderCreditRemainderRuleForm();
@@ -1080,69 +1074,51 @@ function importTransactions(event) {
   reader.readAsText(file);
 }
 
-function loadTransactions() {
+async function loadSharedDataFile() {
+  state.transactions = [];
+  state.creditCards = [];
+  state.creditRemainderRule = normalizeCreditRemainderRule(null);
+
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      state.transactions = [];
-      return;
+    const response = await fetch(`${SHARED_DATA_FILE}?cacheBust=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
     }
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      state.transactions = [];
-      return;
+    const raw = await response.json();
+    const rawTransactions = Array.isArray(raw) ? raw : raw.transactions;
+    const rawCreditCards = Array.isArray(raw?.creditCards) ? raw.creditCards : [];
+    const rawCreditRemainderRule = raw?.creditRemainderRule;
+
+    if (Array.isArray(rawTransactions)) {
+      state.transactions = rawTransactions
+        .map((transaction) => normalizeTransaction(transaction))
+        .filter(Boolean);
     }
-    state.transactions = parsed.map((transaction) => normalizeTransaction(transaction)).filter(Boolean);
-  } catch {
-    state.transactions = [];
+
+    state.creditCards = rawCreditCards
+      .map((creditCard) => normalizeCreditCard(creditCard))
+      .filter(Boolean);
+    state.creditRemainderRule = normalizeCreditRemainderRule(rawCreditRemainderRule);
+  } catch (error) {
+    console.error(`Failed to load ${SHARED_DATA_FILE}`, error);
+    window.alert(
+      `Could not load ${SHARED_DATA_FILE}. The app started with empty data for this session.`,
+    );
   }
 }
 
 function saveTransactions() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.transactions));
-}
-
-function loadCreditCards() {
-  try {
-    const raw = localStorage.getItem(CREDIT_CARD_STORAGE_KEY);
-    if (!raw) {
-      state.creditCards = [];
-      return;
-    }
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      state.creditCards = [];
-      return;
-    }
-    state.creditCards = parsed.map((creditCard) => normalizeCreditCard(creditCard)).filter(Boolean);
-  } catch {
-    state.creditCards = [];
-  }
+  // Intentionally no-op. Shared data updates are distributed by exporting JSON and replacing SHARED_DATA_FILE.
 }
 
 function saveCreditCards() {
-  localStorage.setItem(CREDIT_CARD_STORAGE_KEY, JSON.stringify(state.creditCards));
-}
-
-function loadCreditRemainderRule() {
-  try {
-    const raw = localStorage.getItem(CREDIT_REMAINDER_RULE_STORAGE_KEY);
-    if (!raw) {
-      state.creditRemainderRule = normalizeCreditRemainderRule(null);
-      return;
-    }
-    const parsed = JSON.parse(raw);
-    state.creditRemainderRule = normalizeCreditRemainderRule(parsed);
-  } catch {
-    state.creditRemainderRule = normalizeCreditRemainderRule(null);
-  }
+  // Intentionally no-op. Shared data updates are distributed by exporting JSON and replacing SHARED_DATA_FILE.
 }
 
 function saveCreditRemainderRule() {
-  localStorage.setItem(
-    CREDIT_REMAINDER_RULE_STORAGE_KEY,
-    JSON.stringify(state.creditRemainderRule),
-  );
+  // Intentionally no-op. Shared data updates are distributed by exporting JSON and replacing SHARED_DATA_FILE.
 }
 
 function normalizeTransaction(input) {

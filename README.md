@@ -19,13 +19,13 @@ Simple browser-based calendar app for tracking income and expenses.
 - Expanded built-in category suggestions for income and expenses
 - Weekly remainder sweeps are shown as generated week-end expenses in the Finance calendar
 - Monthly summary for income, expenses, and net balance
-- Local persistence with `localStorage`
+- Shared dataset loaded from `finance-calendar-2026-03-08-3.json`
 - JSON export/import for backup and restore
 - Responsive layout for desktop and mobile
 
 ## Run
 
-Open `index.html` in your browser.
+Serve the project so the app can fetch `finance-calendar-2026-03-08-3.json`.
 
 For a local server:
 
@@ -34,3 +34,16 @@ python3 -m http.server 8080
 ```
 
 Then visit `http://localhost:8080`.
+
+## Shared JSON Workflow
+
+This app loads all finance data from `finance-calendar-2026-03-08-3.json` on startup.
+
+To publish updates for everyone:
+
+1. Make your changes in the app.
+2. Click `Export` to download the latest data JSON.
+3. Replace `finance-calendar-2026-03-08-3.json` in this repo with that exported file.
+4. Commit and push.
+
+All visitors will see the updated shared data after redeploy/cache refresh.

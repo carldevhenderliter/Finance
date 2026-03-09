@@ -1,0 +1,362 @@
+{
+  "version": 3,
+  "exportedAt": "2026-03-09T02:45:47.360Z",
+  "transactions": [
+    {
+      "id": "f36d4ef0-262c-42bd-9ef6-2bb9adb0332d",
+      "date": "2026-03-06",
+      "type": "income",
+      "creditCardId": null,
+      "recurrence": "weekly",
+      "category": "Salary",
+      "amount": 1399.52,
+      "note": "",
+      "createdAt": "2026-03-09T00:57:21.597Z"
+    },
+    {
+      "id": "d981de7e-6bed-4861-8e85-e67d1e1668bd",
+      "date": "2026-03-01",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 16.5,
+      "note": "Gerber",
+      "createdAt": "2026-03-09T01:04:24.379Z"
+    },
+    {
+      "id": "89ca75c7-8329-4fb7-919f-96cc8f103469",
+      "date": "2026-03-01",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 76.2,
+      "note": "Cigna",
+      "createdAt": "2026-03-09T01:04:54.070Z"
+    },
+    {
+      "id": "cb21e427-425b-4aab-b1de-b0a19fa433dc",
+      "date": "2026-03-01",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 374.26,
+      "note": "Health Insurance",
+      "createdAt": "2026-03-09T01:05:15.224Z"
+    },
+    {
+      "id": "4a484fab-73b6-4032-b5cc-4da511f85bf1",
+      "date": "2026-03-01",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 19.06,
+      "note": "Gerber",
+      "createdAt": "2026-03-09T01:05:36.544Z"
+    },
+    {
+      "id": "e91074df-ab87-484e-a661-4e1d1224d393",
+      "date": "2026-03-02",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 9.99,
+      "note": "ICloud",
+      "createdAt": "2026-03-09T01:06:33.597Z"
+    },
+    {
+      "id": "11d64ce1-0e13-485a-adf6-679e225f9548",
+      "date": "2026-03-07",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 80.55,
+      "note": "WIFI",
+      "createdAt": "2026-03-09T01:07:01.297Z"
+    },
+    {
+      "id": "01b79faa-fa1b-4b4a-b0f1-d383fdbb167a",
+      "date": "2026-03-07",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 19.8,
+      "note": "Netflix",
+      "createdAt": "2026-03-09T01:07:26.687Z"
+    },
+    {
+      "id": "70d73c4c-f5b4-4165-b034-9ecabbfdbc6a",
+      "date": "2026-03-06",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "weekly",
+      "category": "Groceries",
+      "amount": 200,
+      "note": "",
+      "createdAt": "2026-03-09T01:07:52.487Z"
+    },
+    {
+      "id": "7f96e7be-7253-4b3e-9f11-c4463cad0f14",
+      "date": "2026-03-06",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "weekly",
+      "category": "Utilities",
+      "amount": 140,
+      "note": "Tithe",
+      "createdAt": "2026-03-09T01:08:10.731Z"
+    },
+    {
+      "id": "3fe0beaa-4661-4b98-a49c-3fa08811abe0",
+      "date": "2026-03-06",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "weekly",
+      "category": "Transportation",
+      "amount": 80,
+      "note": "Fuel",
+      "createdAt": "2026-03-09T01:08:29.103Z"
+    },
+    {
+      "id": "0591d12a-b0ed-4cfb-adcf-39ead99d6259",
+      "date": "2026-03-10",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 437.76,
+      "note": "Verizon",
+      "createdAt": "2026-03-09T01:09:42.922Z"
+    },
+    {
+      "id": "68a7d292-da16-456b-b2ac-eb9d31181426",
+      "date": "2026-03-13",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 300,
+      "note": "Stephs Capital One",
+      "createdAt": "2026-03-09T01:11:00.709Z"
+    },
+    {
+      "id": "b6f1fcb2-5054-413c-99b3-a7a203f49221",
+      "date": "2026-03-17",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 147.91,
+      "note": "Statefarm",
+      "createdAt": "2026-03-09T01:11:25.271Z"
+    },
+    {
+      "id": "d8a52ffc-fab3-461c-b752-ad0f9f9375dc",
+      "date": "2026-03-17",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 29.99,
+      "note": "Youtube",
+      "createdAt": "2026-03-09T01:11:42.311Z"
+    },
+    {
+      "id": "77846a08-c067-4f56-b1b8-f12f85568b7e",
+      "date": "2026-03-20",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 79.5,
+      "note": "HCA Gulf Coast Hospital",
+      "createdAt": "2026-03-09T01:12:18.448Z"
+    },
+    {
+      "id": "9f78d83c-bc9b-4e57-8bc9-cb9805bdff32",
+      "date": "2026-03-24",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 16.34,
+      "note": "Gerber",
+      "createdAt": "2026-03-09T01:12:38.682Z"
+    },
+    {
+      "id": "b61bd0a5-4b42-47a8-a3dc-2dbde626ed34",
+      "date": "2026-03-25",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 50,
+      "note": "Gerber",
+      "createdAt": "2026-03-09T01:12:55.931Z"
+    },
+    {
+      "id": "c719cd95-af78-43bd-9cb7-f498fd7286e6",
+      "date": "2026-03-27",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 50,
+      "note": "Gerber",
+      "createdAt": "2026-03-09T01:13:15.965Z"
+    },
+    {
+      "id": "316cb557-439f-4d6a-a9d5-5fdbf3fca30d",
+      "date": "2026-03-29",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 9.99,
+      "note": "Roku",
+      "createdAt": "2026-03-09T01:13:38.847Z"
+    },
+    {
+      "id": "067324ef-833e-4ac1-93f7-548620d211e1",
+      "date": "2026-03-29",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 3.29,
+      "note": "Amazon",
+      "createdAt": "2026-03-09T01:14:00.323Z"
+    },
+    {
+      "id": "0d629aa3-c5aa-47f2-95b5-5468b89b6c66",
+      "date": "2026-03-30",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 15.1,
+      "note": "Amazon",
+      "createdAt": "2026-03-09T01:14:29.964Z"
+    },
+    {
+      "id": "7b57435e-1eaf-4fbd-9721-6c80e649b20b",
+      "date": "2026-03-01",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 250,
+      "note": "Stephs Wells Fargo CC",
+      "createdAt": "2026-03-09T01:15:23.219Z"
+    },
+    {
+      "id": "013885cc-ed40-4761-b8a6-993d0f52864f",
+      "date": "2026-03-13",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "monthly",
+      "category": "Utilities",
+      "amount": 40,
+      "note": "CASH",
+      "createdAt": "2026-03-09T01:20:46.890Z"
+    },
+    {
+      "id": "663de35a-e3b3-4143-b521-2b829040c7c5",
+      "date": "2026-03-13",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 50,
+      "note": "Checking",
+      "createdAt": "2026-03-09T01:21:06.261Z"
+    },
+    {
+      "id": "a24fbf06-98e6-4834-be21-4306d120bc64",
+      "date": "2026-03-13",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 40,
+      "note": "Cash Book",
+      "createdAt": "2026-03-09T01:21:27.573Z"
+    },
+    {
+      "id": "5159067f-c996-47b3-896b-e69634257d6c",
+      "date": "2026-03-20",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 30,
+      "note": "Checking",
+      "createdAt": "2026-03-09T01:22:14.569Z"
+    },
+    {
+      "id": "138cd1b7-8365-4da6-9596-acff96e375a9",
+      "date": "2026-03-20",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 20,
+      "note": "Cash Book",
+      "createdAt": "2026-03-09T01:22:28.494Z"
+    },
+    {
+      "id": "91d5f29e-640e-4a21-b725-186c181c7559",
+      "date": "2026-03-27",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 50,
+      "note": "Checking",
+      "createdAt": "2026-03-09T01:22:49.843Z"
+    },
+    {
+      "id": "c0790a0c-55c3-4936-aa81-624eb029e207",
+      "date": "2026-03-27",
+      "type": "expense",
+      "creditCardId": null,
+      "recurrence": "none",
+      "category": "Utilities",
+      "amount": 30,
+      "note": "Cash Book",
+      "createdAt": "2026-03-09T01:23:04.451Z"
+    },
+    {
+      "id": "a1d71050-4514-4838-8ec0-4a368e4c5ee4",
+      "date": "2026-04-12",
+      "type": "expense",
+      "creditCardId": "5317b8d3-cd85-4da5-ab1b-7a0821857740",
+      "recurrence": "none",
+      "category": "Credit Card Payment",
+      "amount": 2000,
+      "note": "",
+      "createdAt": "2026-03-09T02:28:09.975Z"
+    }
+  ],
+  "creditCards": [
+    {
+      "id": "5317b8d3-cd85-4da5-ab1b-7a0821857740",
+      "name": "Navy Federal",
+      "balance": 16350.13,
+      "apr": 18,
+      "monthlyPayment": 0.01,
+      "createdAt": "2026-03-09T01:49:05.365Z"
+    }
+  ],
+  "creditRemainderRule": {
+    "enabled": true,
+    "percentage": 100,
+    "cardId": "5317b8d3-cd85-4da5-ab1b-7a0821857740"
+  }
+}
