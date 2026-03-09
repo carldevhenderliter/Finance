@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <main id="app-layout" class="layout finance-mode">
+      <section class="panel panel-main">
+        <header class="calendar-header">
+          <div>
+            <p class="eyebrow">Personal Ledger</p>
+            <h1>Income & Expense Calendar</h1>
+          </div>
+          <div id="month-controls" class="month-controls">
+            <button id="prev-month" class="ghost-btn" aria-label="Previous month">
+              &#x2039;
+            </button>
+            <p id="month-label" class="month-label"></p>
+            <button id="next-month" class="ghost-btn" aria-label="Next month">
+              &#x203A;
+            </button>
+          </div>
+        </header>
+
+        <nav class="view-tabs" aria-label="View mode" role="tablist">
+          <button
+            id="tab-finance"
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            Finance
+          </button>
+          <button id="tab-calendar" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Calendar
+          </button>
+          <button id="tab-monthly" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Monthly
+          </button>
+          <button id="tab-credit" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Credit Cards
+          </button>
+          <button id="tab-weekly" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Weekly
+          </button>
+          <button id="tab-overview" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Overview
+          </button>
+        </nav>
+
+        <section id="summary-grid" class="summary-grid">
+          <article class="summary-card income">
+            <p>Salary / Income</p>
+            <h2 id="income-total">$0.00</h2>
+          </article>
+          <article class="summary-card expense">
+            <p>Expenses</p>
+            <h2 id="expense-total">$0.00</h2>
+          </article>
+          <article class="summary-card net">
+            <p>Net</p>
+            <h2 id="net-total">$0.00</h2>
+          </article>
+        </section>
+
+        <section id="calendar-shell" class="calendar-shell hidden">
+          <div class="weekday-row" id="weekday-row"></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </section>
+
+        <section id="overview-panel" class="overview-shell hidden">
+          <header class="overview-header">
+            <h3>Yearly Overview</h3>
+            <div class="year-controls">
+              <button id="prev-year" class="ghost-btn" aria-label="Previous year">&#x2039;</button>
+              <p id="overview-year-label" class="month-label"></p>
+              <button id="next-year" class="ghost-btn" aria-label="Next year">&#x203A;</button>
+            </div>
+          </header>
+
+          <section class="summary-grid overview-summary-grid">
+            <article class="summary-card income">
+              <p>Total Income</p>
+              <h2 id="year-income-total">$0.00</h2>
+            </article>
+            <article class="summary-card expense">
+              <p>Total Expenses</p>
+              <h2 id="year-expense-total">$0.00</h2>
+            </article>
+            <article class="summary-card net">
+              <p>Net</p>
+              <h2 id="year-net-total">$0.00</h2>
+            </article>
+          </section>
+
+          <section class="overview-breakdown-grid">
+            <article class="card overview-card">
+              <h4>Expenses by Category</h4>
+              <ul id="expense-category-list" class="overview-list"></ul>
+            </article>
+            <article class="card overview-card">
+              <h4>Income by Category</h4>
+              <ul id="income-category-list" class="overview-list"></ul>
+            </article>
+          </section>
+
+          <article class="card overview-card">
+            <h4>Monthly Rollup</h4>
+            <div class="overview-table-wrap">
+              <table class="overview-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Income</th>
+                    <th>Expenses</th>
+                    <th>Net</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-monthly-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="weekly-panel" class="weekly-shell hidden">
+          <header class="overview-header">
+            <h3>Weekly Breakdown</h3>
+            <div class="year-controls">
+              <button id="prev-week" class="ghost-btn" aria-label="Previous week">&#x2039;</button>
+              <p id="week-label" class="period-label"></p>
+              <button id="next-week" class="ghost-btn" aria-label="Next week">&#x203A;</button>
+            </div>
+          </header>
+
+          <section class="summary-grid overview-summary-grid">
+            <article class="summary-card income">
+              <p>Weekly Income</p>
+              <h2 id="week-income-total">$0.00</h2>
+            </article>
+            <article class="summary-card expense">
+              <p>Weekly Expenses</p>
+              <h2 id="week-expense-total">$0.00</h2>
+            </article>
+            <article class="summary-card net">
+              <p>Weekly Net</p>
+              <h2 id="week-net-total">$0.00</h2>
+            </article>
+          </section>
+
+          <section class="overview-breakdown-grid">
+            <article class="card overview-card">
+              <h4>Expenses by Category</h4>
+              <ul id="week-expense-category-list" class="overview-list"></ul>
+            </article>
+            <article class="card overview-card">
+              <h4>Income by Category</h4>
+              <ul id="week-income-category-list" class="overview-list"></ul>
+            </article>
+          </section>
+
+          <article class="card overview-card">
+            <h4>Daily Rollup</h4>
+            <div class="overview-table-wrap">
+              <table class="overview-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Income</th>
+                    <th>Expenses</th>
+                    <th>Net</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-daily-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="monthly-panel" class="monthly-shell hidden">
+          <header class="overview-header">
+            <h3>Monthly Overview</h3>
+            <div class="year-controls">
+              <button id="prev-overview-month" class="ghost-btn" aria-label="Previous month">
+                &#x2039;
+              </button>
+              <p id="monthly-label" class="period-label"></p>
+              <button id="next-overview-month" class="ghost-btn" aria-label="Next month">
+                &#x203A;
+              </button>
+            </div>
+          </header>
+
+          <section class="summary-grid overview-summary-grid">
+            <article class="summary-card income">
+              <p>Monthly Income</p>
+              <h2 id="month-income-total">$0.00</h2>
+            </article>
+            <article class="summary-card expense">
+              <p>Monthly Expenses</p>
+              <h2 id="month-expense-total">$0.00</h2>
+            </article>
+            <article class="summary-card net">
+              <p>Monthly Net</p>
+              <h2 id="month-net-total">$0.00</h2>
+            </article>
+          </section>
+
+          <section class="overview-breakdown-grid">
+            <article class="card overview-card">
+              <h4>Expenses by Category</h4>
+              <ul id="month-expense-category-list" class="overview-list"></ul>
+            </article>
+            <article class="card overview-card">
+              <h4>Income by Category</h4>
+              <ul id="month-income-category-list" class="overview-list"></ul>
+            </article>
+          </section>
+
+          <article class="card overview-card">
+            <h4>Daily Rollup</h4>
+            <div class="overview-table-wrap">
+              <table class="overview-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Income</th>
+                    <th>Expenses</th>
+                    <th>Net</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-daily-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="credit-panel" class="credit-shell hidden">
+          <header class="overview-header">
+            <h3>Credit Card Planner</h3>
+            <div class="year-controls">
+              <button id="prev-credit-month" class="ghost-btn" aria-label="Previous month">
+                &#x2039;
+              </button>
+              <p id="credit-month-label" class="period-label"></p>
+              <button id="next-credit-month" class="ghost-btn" aria-label="Next month">
+                &#x203A;
+              </button>
+            </div>
+          </header>
+
+          <section class="summary-grid overview-summary-grid">
+            <article class="summary-card expense">
+              <p>Total Balances</p>
+              <h2 id="credit-total-balance">$0.00</h2>
+            </article>
+            <article class="summary-card net">
+              <p>Total Cycle Payment</p>
+              <h2 id="credit-total-payment">$0.00</h2>
+            </article>
+            <article class="summary-card income">
+              <p>Weighted APR</p>
+              <h2 id="credit-weighted-apr">0.00%</h2>
+            </article>
+          </section>
+
+          <section class="overview-breakdown-grid">
+            <article class="card overview-card">
+              <h4>Add or Edit Card</h4>
+              <form id="credit-card-form" class="transaction-form">
+                <input id="credit-edit-id" type="hidden" />
+                <label>
+                  Card Name
+                  <input id="credit-name" type="text" maxlength="40" required />
+                </label>
+                <label>
+                  Current Balance
+                  <input id="credit-balance" type="number" min="0.01" step="0.01" required />
+                </label>
+                <label>
+                  APR (%)
+                  <input id="credit-apr" type="number" min="0" step="0.01" required />
+                </label>
+                <label>
+                  Base Monthly Payment
+                  <input id="credit-payment" type="number" min="0.01" step="0.01" required />
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="primary-btn">Save Card</button>
+                  <button id="cancel-credit-edit" type="button" class="ghost-btn hidden">
+                    Cancel Edit
+                  </button>
+                </div>
+              </form>
+            </article>
+            <article class="card overview-card">
+              <h4>Payoff Notes</h4>
+              <p class="empty-state">
+                Payoff uses base monthly payment plus any linked extra expense payments in the selected
+                cycle.
+              </p>
+              <p class="empty-state">
+                Weekly remainder sweep is projected forward into future months until payoff.
+              </p>
+              <p class="empty-state">
+                If monthly payment is less than monthly interest, payoff will show as never.
+              </p>
+              <h4>Weekly Remainder Sweep</h4>
+              <form id="credit-remainder-form" class="transaction-form">
+                <label class="inline-check">
+                  <input id="credit-remainder-enabled" type="checkbox" />
+                  Enable weekly remainder sweep
+                </label>
+                <label>
+                  Percentage of weekly remainder
+                  <input
+                    id="credit-remainder-percent"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value="0"
+                  />
+                </label>
+                <label>
+                  Send to card
+                  <select id="credit-remainder-card">
+                    <option value="">Select a credit card</option>
+                  </select>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="primary-btn">Save Sweep Rule</button>
+                </div>
+              </form>
+              <p id="credit-remainder-summary" class="empty-state"></p>
+            </article>
+          </section>
+
+          <article class="card overview-card">
+            <h4>Cards</h4>
+            <div class="overview-table-wrap">
+              <table class="overview-table">
+                <thead>
+                  <tr>
+                    <th>Card</th>
+                    <th>Projected Balance</th>
+                    <th>APR</th>
+                    <th>Base Pay</th>
+                    <th>Extra</th>
+                    <th>Total Pay</th>
+                    <th>Payoff</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="credit-card-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <aside id="finance-panel" class="panel panel-side">
+        <section class="card">
+          <header class="card-header">
+            <div class="selected-date-controls">
+              <button id="prev-day" class="mini-btn" type="button" aria-label="Previous day">
+                &#x2039;
+              </button>
+              <h3 id="selected-date-label">Selected Date</h3>
+              <button id="next-day" class="mini-btn" type="button" aria-label="Next day">
+                &#x203A;
+              </button>
+            </div>
+            <div class="toolbar">
+              <button id="export-data" class="ghost-btn">Export</button>
+              <button id="import-trigger" class="ghost-btn">Import</button>
+              <input id="import-data" type="file" accept="application/json" hidden />
+            </div>
+          </header>
+          <form id="transaction-form" class="transaction-form">
+            <input id="transaction-id" type="hidden" />
+            <label>
+              Date
+              <input id="date" type="date" required />
+            </label>
+            <label>
+              Type
+              <select id="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </label>
+            <label id="credit-card-field">
+              Credit Card (Extra Payment)
+              <select id="credit-card-id">
+                <option value="">Not a credit card payment</option>
+              </select>
+            </label>
+            <label>
+              Recurring
+              <select id="recurrence">
+                <option value="none">One-time</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </label>
+            <label>
+              Category
+              <input id="category" type="text" maxlength="40" list="categories" required />
+              <datalist id="categories">
+                <option value="Salary"></option>
+                <option value="Bonus"></option>
+                <option value="Freelance"></option>
+                <option value="Interest"></option>
+                <option value="Dividends"></option>
+                <option value="Rental Income"></option>
+                <option value="Side Hustle"></option>
+                <option value="Reimbursement"></option>
+                <option value="Gift Income"></option>
+                <option value="Mortgage"></option>
+                <option value="Rent"></option>
+                <option value="Groceries"></option>
+                <option value="Dining Out"></option>
+                <option value="Transportation"></option>
+                <option value="Fuel"></option>
+                <option value="Car Payment"></option>
+                <option value="Insurance"></option>
+                <option value="Health Care"></option>
+                <option value="Childcare"></option>
+                <option value="Education"></option>
+                <option value="Debt Payment"></option>
+                <option value="Credit Card Payment"></option>
+                <option value="Utilities"></option>
+                <option value="Phone"></option>
+                <option value="Internet"></option>
+                <option value="Subscriptions"></option>
+                <option value="Entertainment"></option>
+                <option value="Travel"></option>
+                <option value="Shopping"></option>
+                <option value="Taxes"></option>
+                <option value="Savings Transfer"></option>
+                <option value="Charity"></option>
+                <option value="Pets"></option>
+                <option value="Miscellaneous"></option>
+              </datalist>
+            </label>
+            <label>
+              Amount
+              <input id="amount" type="number" min="0.01" step="0.01" required />
+            </label>
+            <label>
+              Note
+              <input id="note" type="text" maxlength="120" placeholder="Optional note" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Save</button>
+              <button id="cancel-edit" type="button" class="ghost-btn hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h3>Transactions</h3>
+          <ul id="transaction-list" class="transaction-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <template id="transaction-template">
+      <li class="transaction-item">
+        <div class="transaction-copy">
+          <p class="transaction-title"></p>
+          <p class="transaction-note"></p>
+        </div>
+        <div class="transaction-meta">
+          <p class="transaction-amount"></p>
+          <div class="transaction-actions">
+            <button class="mini-btn edit-btn" type="button">Edit</button>
+            <button class="mini-btn delete-btn" type="button">Delete</button>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
